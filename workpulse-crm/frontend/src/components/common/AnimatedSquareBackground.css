@@ -1,0 +1,59 @@
+.square-bubble-background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+
+    background: linear-gradient(135deg,
+            #164e54 0%,
+            #285f62 50%,
+            #589189 100%);
+}
+
+.square-bubbles {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    list-style: none;
+}
+
+.square-bubbles li {
+    position: absolute;
+    display: block;
+    bottom: -180px;
+    border: 1px solid rgba(220, 245, 239, 0.24);
+    border-radius: 5px;
+    animation: floating-square linear infinite;
+}
+
+@keyframes floating-square {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.65;
+    }
+
+    85% {
+        opacity: 0.45;
+    }
+
+    100% {
+        transform: translateY(-120vh) rotate(600deg);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .square-bubbles li {
+        animation: none;
+        opacity: 0.3;
+    }
+}

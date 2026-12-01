@@ -1,0 +1,348 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========================================
+   WORKPULSE LIGHT THEME
+======================================== */
+
+@layer base {
+  :root {
+    --color-primary-aqua: #20CFCB;
+    --color-secondary-aqua: #63E6E2;
+    --color-dark-teal: #123F46;
+    --color-light-aqua: #E8FAF9;
+    --color-main-bg: #F5FBFB;
+    --color-glass-surface: rgba(255, 255, 255, 0.78);
+    --color-primary-text: #183438;
+    --color-secondary-text: #40575B;
+    --color-border-aqua: rgba(32, 207, 203, 0.18);
+  }
+
+  body {
+    background-color: var(--color-main-bg);
+    color: var(--color-primary-text);
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont,
+      'Segoe UI', Roboto, sans-serif;
+  }
+}
+
+/* ========================================
+   WORKPULSE COMPONENTS
+======================================== */
+
+@layer components {
+  .glass-card {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(32, 207, 203, 0.18);
+    box-shadow: 0 8px 30px rgba(32, 207, 203, 0.08);
+    border-radius: 1rem;
+  }
+
+  .glass-nav {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(32, 207, 203, 0.18);
+  }
+
+  .btn-aqua {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#20CFCB] px-4 py-2.5 text-sm font-semibold text-[#123F46] shadow-aqua-sm transition-all duration-200 hover:bg-[#19bab6] focus:outline-none focus:ring-2 focus:ring-[#20CFCB]/40 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-dark-teal {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#123F46] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#0e3238] focus:outline-none focus:ring-2 focus:ring-[#123F46]/40 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-ghost-aqua {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-[#20CFCB]/30 bg-white/70 px-4 py-2.5 text-sm font-medium text-[#183438] transition-all duration-200 hover:bg-[#E8FAF9] focus:outline-none focus:ring-2 focus:ring-[#20CFCB]/30 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .input-aqua {
+    @apply w-full rounded-xl border border-[#20CFCB]/25 bg-white/85 px-3.5 py-2.5 text-sm text-[#183438] placeholder-[#718589] transition-colors focus:border-[#20CFCB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#20CFCB]/25;
+  }
+}
+
+/* ========================================
+   GLOBAL SECONDARY TEXT
+======================================== */
+
+@layer utilities {
+  .text-secondary-theme {
+    color: #40575B !important;
+  }
+
+  .text-\[\#718589\] {
+    color: #40575B !important;
+  }
+}
+
+/* ========================================
+   WORKPULSE DARK THEME
+======================================== */
+
+html.dark {
+  color-scheme: dark;
+
+  --color-main-bg: #142D32;
+  --color-glass-surface: rgba(32, 61, 66, 0.96);
+  --color-primary-text: #F1FAF9;
+  --color-secondary-text: #B4C9C9;
+  --color-border-aqua: rgba(99, 230, 226, 0.20);
+}
+
+html.dark body {
+  background-color: #142D32;
+  color: #F1FAF9;
+}
+
+/* Cards */
+html.dark .glass-card {
+  background: rgba(32, 61, 66, 0.96);
+  border: 1px solid rgba(99, 230, 226, 0.18);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+}
+
+/* Top navbar */
+html.dark .glass-nav {
+  background: rgba(20, 45, 50, 0.96);
+  border-bottom: 1px solid rgba(99, 230, 226, 0.18);
+}
+
+/* White backgrounds */
+/* Dark theme: solid white surfaces only */
+
+html.dark [class*="bg-white"] {
+  background-color: #203D42 !important;
+}
+
+
+
+/* Preserve transparent chat surfaces */
+html.dark [class~="bg-white/[0.08]"] {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Light aqua backgrounds */
+html.dark [class*="E8FAF9"],
+html.dark [class*="F5FBFB"] {
+  background-color: #29474C !important;
+}
+
+/* Light grey backgrounds */
+html.dark [class*="bg-slate-50"],
+html.dark [class*="bg-gray-50"],
+html.dark [class*="bg-gray-100"] {
+  background-color: #29474C !important;
+}
+
+/* Main dark-theme text */
+html.dark [class*="text-[#183438]"] {
+  color: #F1FAF9 !important;
+}
+
+/* Secondary dark-theme text */
+html.dark [class*="text-[#718589]"],
+html.dark [class*="text-[#52696D]"],
+html.dark [class*="text-[#40575B]"] {
+  color: #B4C9C9 !important;
+}
+
+/* Light-theme text utilities */
+html.dark .text-secondary-theme,
+html.dark .text-\[\#718589\] {
+  color: #B4C9C9 !important;
+}
+
+/* Common muted text */
+html.dark [class*="text-slate-400"],
+html.dark [class*="text-slate-500"],
+html.dark [class*="text-gray-400"],
+html.dark [class*="text-gray-500"] {
+  color: #B4C9C9 !important;
+}
+
+/* Inputs and text areas */
+html.dark input,
+html.dark textarea,
+html.dark select {
+  background-color: #203D42;
+  color: #F1FAF9;
+  border-color: rgba(99, 230, 226, 0.25);
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #A7C0C0;
+}
+
+/* Tables */
+html.dark table {
+  color: #F1FAF9;
+}
+
+html.dark th {
+  color: #D5E8E6;
+}
+
+/* Dividers and borders */
+html.dark [class*="border-[#20CFCB]"] {
+  border-color: rgba(99, 230, 226, 0.20);
+}
+
+/* Chat and hover surfaces */
+html.dark [class*="hover:bg-[#E8FAF9]"]:hover {
+  background-color: #29474C !important;
+}
+
+/* Floating-square background */
+html.dark .square-bubble-background {
+  background: linear-gradient(135deg,
+      #102B30 0%,
+      #173B40 50%,
+      #24565A 100%);
+}
+
+/* Keep Group Chat animated background visible in dark mode */
+html.dark .glass-card:has(.workpulse-background) {
+  background: transparent !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* ========================================
+   GROUP CHAT - INDEPENDENT THEME
+======================================== */
+
+/* Keep received messages white */
+html.dark .chat-message-area [class~="bg-white"] {
+  background-color: #FFFFFF !important;
+  color: #183438 !important;
+}
+
+/* Keep message timestamps readable */
+html.dark .chat-message-area [class~="text-[#718589]"] {
+  color: #40575B !important;
+}
+
+/* Keep message composer white */
+html.dark .chat-composer {
+  background: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* Keep message input readable */
+html.dark .chat-composer .input-aqua {
+  background: #FFFFFF !important;
+  color: #183438 !important;
+  border-color: rgba(32, 207, 203, 0.25) !important;
+}
+
+/* Input focus should remain white */
+html.dark .chat-composer .input-aqua:focus {
+  background: #FFFFFF !important;
+  color: #183438 !important;
+}
+
+/* Placeholder */
+html.dark .chat-composer .input-aqua::placeholder {
+  color: #718589 !important;
+}
+
+/* Keep Group Chat message input background stable */
+.chat-message-input,
+.chat-message-input:focus,
+.chat-message-input:focus-visible {
+  background-color: rgba(255, 255, 255, 0.78) !important;
+  color: #183438 !important;
+  outline: none;
+  box-shadow: none;
+}
+
+.chat-message-input::placeholder {
+  color: #718589 !important;
+}
+
+/* Keep icons bright and visible in dark mode */
+
+
+/* Preserve aqua icons */
+html.dark svg.text-\[\#20CFCB\] {
+  color: #20CFCB !important;
+}
+
+/* Preserve light aqua icons */
+html.dark svg.text-\[\#63E6E2\] {
+  color: #63E6E2 !important;
+}
+
+/* Preserve white icons */
+html.dark svg.text-white {
+  color: #FFFFFF !important;
+}
+
+/* ========================================
+   WORKPULSE - DARK MODE VISIBILITY FIX
+   Append at the bottom of index.css
+======================================== */
+
+/* 1. Fix dark text that becomes invisible */
+html.dark [class*="text-[#123F46]"],
+html.dark [class*="text-[#183438]"],
+html.dark [class~="text-black"],
+html.dark [class~="text-gray-800"],
+html.dark [class~="text-gray-700"],
+html.dark [class~="text-slate-800"],
+html.dark [class~="text-slate-700"] {
+  color: #F1FAF9 !important;
+}
+
+/* 2. Fix secondary text */
+html.dark [class~="text-gray-600"],
+html.dark [class~="text-slate-600"],
+html.dark [class~="text-gray-500"],
+html.dark [class~="text-slate-500"] {
+  color: #B4C9C9 !important;
+}
+
+/* 3. Fix dark icons */
+html.dark svg[class*="text-[#123F46]"],
+html.dark svg[class*="text-[#183438]"],
+html.dark svg[class~="text-black"],
+html.dark svg[class~="text-gray-600"],
+html.dark svg[class~="text-gray-700"],
+html.dark svg[class~="text-slate-600"] {
+  color: #63E6E2 !important;
+}
+
+/* 4. Keep glass cards readable */
+html.dark .glass-card {
+  background: rgba(32, 61, 66, 0.96);
+  color: #F1FAF9;
+  border-color: rgba(99, 230, 226, 0.22);
+}
+
+/* 5. Improve dark mode headings */
+html.dark h1,
+html.dark h2,
+html.dark h3,
+html.dark h4 {
+  color: #F1FAF9;
+}
+
+/* 6. Improve dark mode form labels */
+html.dark label {
+  color: #D5E8E6;
+}
+
+/* 7. Keep aqua icons visible */
+html.dark svg.text-\[\#20CFCB\],
+html.dark svg.text-\[\#63E6E2\] {
+  color: #63E6E2 !important;
+}
+
+/* 8. Keep white icons white */
+html.dark svg.text-white {
+  color: #FFFFFF !important;
+}

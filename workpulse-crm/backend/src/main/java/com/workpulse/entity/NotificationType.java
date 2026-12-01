@@ -1,0 +1,17 @@
+package com.workpulse.entity;
+
+public enum NotificationType {
+    SOD_REMINDER,
+    EOD_REMINDER,
+    EOD_MISSED,
+    EOD_ON_TIME,
+    STREAK_UPDATE,
+    ADMIN_ANNOUNCEMENT,
+    NEW_CHAT_MESSAGE,
+    NEW_REGISTRATION_REQUEST,
+    NEW_USER_CREATED,
+    MISSING_SOD,
+    MISSING_EOD,
+    LATE_SUBMISSION,
+    PASSWORD_RESET_REQUEST
+}

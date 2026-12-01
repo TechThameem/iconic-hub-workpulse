@@ -1,0 +1,31 @@
+﻿
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Java / Maven
+**/target/
+*.class
+
+# Node / React / Vite
+**/node_modules/
+**/dist/
+
+# Uploaded private files
+workpulse-crm/backend/storage/
+
+# IDE and operating system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# WorkPulse local backups only
+workpulse_crm_backup_*.sql
+workpulse_storage_backup_*.zip
