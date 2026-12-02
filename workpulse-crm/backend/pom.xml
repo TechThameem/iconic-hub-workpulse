@@ -59,6 +59,11 @@
             <groupId>org.flywaydb</groupId>
             <artifactId>flyway-mysql</artifactId>
         </dependency>
+        <dependency>
+    <groupId>org.flywaydb</groupId>
+    <artifactId>flyway-database-tidb</artifactId>
+    <version>10.20.0</version>
+</dependency>
 
         <!-- Spring WebSocket & STOMP -->
         <dependency>
